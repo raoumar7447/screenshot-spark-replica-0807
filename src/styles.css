@@ -37,6 +37,8 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -70,10 +72,24 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
 }
 
 :root {
   --radius: 0.625rem;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-heading: "Sora", "Inter", sans-serif;
+  --navy: oklch(0.18 0.035 264);
+  --navy-foreground: oklch(0.975 0.006 250);
+  --brand-blue: oklch(0.623 0.188 259);
+  --brand-cyan: oklch(0.715 0.137 215);
+  --surface: oklch(0.982 0.006 250);
+  --surface-foreground: oklch(0.23 0.035 260);
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
@@ -110,6 +126,12 @@
 
 .dark {
   color-scheme: dark;
+  --navy: oklch(0.15 0.03 264);
+  --navy-foreground: oklch(0.975 0.006 250);
+  --brand-blue: oklch(0.68 0.16 255);
+  --brand-cyan: oklch(0.76 0.12 215);
+  --surface: oklch(0.19 0.03 264);
+  --surface-foreground: oklch(0.94 0.008 250);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -152,5 +174,157 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-body);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.035em;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand-cyan);
+    outline-offset: 3px;
+  }
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(115deg, var(--brand-blue), var(--brand-cyan));
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(115deg, var(--brand-blue), var(--brand-cyan));
+  background-clip: text;
+  color: transparent;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 100;
+  border-radius: 0.75rem;
+  background: var(--navy-foreground);
+  color: var(--navy);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header {
+  border-bottom: 1px solid color-mix(in oklab, var(--navy-foreground) 12%, transparent);
+  background: color-mix(in oklab, var(--navy) 94%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.site-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.site-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 55px -32px color-mix(in oklab, var(--navy) 30%, transparent);
+}
+
+.network-wire {
+  fill: none;
+  stroke: color-mix(in oklab, var(--brand-cyan) 62%, transparent);
+  stroke-dasharray: 7 11;
+  stroke-width: 1.4;
+  animation: network-trace 12s linear infinite;
+}
+
+.network-card {
+  fill: color-mix(in oklab, var(--navy) 82%, white 18%);
+  stroke: color-mix(in oklab, var(--navy-foreground) 18%, transparent);
+  stroke-width: 1;
+}
+
+.network-label {
+  fill: var(--navy-foreground);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.network-caption {
+  fill: color-mix(in oklab, var(--navy-foreground) 62%, transparent);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.network-core {
+  fill: color-mix(in oklab, var(--brand-blue) 30%, var(--navy));
+  stroke: color-mix(in oklab, var(--brand-cyan) 64%, transparent);
+  stroke-width: 1.5;
+}
+
+.network-dot {
+  fill: var(--brand-cyan);
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--brand-cyan) 80%, transparent));
+}
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.faq-row summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-row[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-chevron {
+  transition: transform 180ms ease;
+}
+
+@keyframes network-trace {
+  to {
+    stroke-dashoffset: -144;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
   }
 }
