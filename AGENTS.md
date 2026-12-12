@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Keep public marketing pages as individual TanStack file routes; each needs its own crawlable page metadata.
+- Keep the shared header and footer in the root layout, with reusable marketing UI under `src/components` to avoid duplicated site chrome.
