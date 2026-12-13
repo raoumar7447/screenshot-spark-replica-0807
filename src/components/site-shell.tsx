@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Menu, X } from "lucide-react";
-
-export const BOOKING_URL = "https://calendar.app.google/9EyEg9PYsKiubTQ3A";
-export const CONTACT_EMAIL = "imabdulakhir@gmail.com";
+import { ArrowRight, Mail, Menu, X } from "lucide-react";
+import { BOOKING_EMAIL_URL, BOOKING_URL, CONTACT_EMAIL } from "../lib/booking";
 
 const navigation = [
   { label: "Services", to: "/services" },
@@ -47,6 +45,18 @@ function BookingLink({ children = "Book a free call", className = "" }: { childr
     >
       {children}
       <ArrowRight aria-hidden="true" className="size-4" />
+    </a>
+  );
+}
+
+export function EmailBookingLink({ className = "" }: { className?: string }) {
+  return (
+    <a
+      href={BOOKING_EMAIL_URL}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-navy-foreground/20 px-5 py-3 text-sm font-semibold text-navy-foreground transition hover:bg-navy-foreground/10 focus-visible:outline-offset-4 ${className}`}
+    >
+      <Mail aria-hidden="true" className="size-4" />
+      Email a call request
     </a>
   );
 }
@@ -193,7 +203,10 @@ export function BookingCta({ home = false }: { home?: boolean }) {
             {home ? "We'll show you what it looks like automated." : "Bring us the workflow that slows your team down. We’ll talk through a practical next step."}
           </p>
         </div>
-        <BookingLink className="shrink-0" />
+        <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row lg:flex-col xl:flex-row">
+          <BookingLink>Book on Google Calendar</BookingLink>
+          <EmailBookingLink />
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { BookingCta, BOOKING_URL, CONTACT_EMAIL, PageHero } from "../components/site-shell";
+import { BookingCta, EmailBookingLink, PageHero } from "../components/site-shell";
+import { BOOKING_URL, CONTACT_EMAIL } from "../lib/booking";
 import { validateContactForm } from "../lib/contact-form";
 
 export const Route = createFileRoute("/contact")({
@@ -82,7 +83,11 @@ function ContactPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan">Prefer to talk?</p>
               <h2 className="mt-3 font-display text-2xl font-semibold tracking-[-0.04em]">Book a free 30-minute call.</h2>
               <p className="mt-3 text-sm leading-7 text-navy-foreground/65">Tell us what your team does by hand today. We’ll talk through what a better system could look like.</p>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-gradient px-5 py-3 text-sm font-semibold text-navy">Book a free call <span aria-hidden="true">↗</span></a>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-gradient px-5 py-3 text-sm font-semibold text-navy">Open Google Calendar <span aria-hidden="true">↗</span></a>
+                <EmailBookingLink />
+              </div>
+              <p className="mt-4 text-xs leading-5 text-navy-foreground/55">Choose a time in Google Calendar, or open your email app with a call request already addressed to {CONTACT_EMAIL}.</p>
             </div>
             <div className="rounded-3xl border border-border bg-surface p-7 sm:p-8">
               <h2 className="font-display text-lg font-semibold">Contact details</h2>

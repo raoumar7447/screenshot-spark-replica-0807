@@ -6,9 +6,9 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About — VeAutomate" },
-      { name: "description", content: "Meet VeAutomate, a Lahore-based team of Salesforce and full-stack engineers building systems that remove manual work." },
+      { name: "description", content: "Meet the VeAutomate team of Salesforce and full-stack engineers building systems that remove manual work." },
       { property: "og:title", content: "About — VeAutomate" },
-      { property: "og:description", content: "Meet VeAutomate, a Lahore-based team of Salesforce and full-stack engineers building systems that remove manual work." },
+      { property: "og:description", content: "Meet the VeAutomate team of Salesforce and full-stack engineers building systems that remove manual work." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -26,7 +26,7 @@ const values = [
 function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About VeAutomate" title="A Lahore team building systems that give time back." description="We are a team of Salesforce and full-stack engineers who build practical software around the way businesses work. We partner with teams across the US, UK, Europe, and Australia." />
+      <PageHero eyebrow="About VeAutomate" title="A team built to give your business time back." description="We are a team of Salesforce and full-stack engineers who build practical software around the way businesses work. We partner with teams across the US, UK, Europe, and Australia." />
       <section className="bg-background px-5 py-16 sm:px-8 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:gap-20">
           <div>

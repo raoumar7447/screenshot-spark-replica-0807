@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowRight, Boxes, Cable, Code2, Database, Workflow } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { BookingCta, BOOKING_URL, OutlineLink, Reveal, SectionHeading } from "../components/site-shell";
+import { BookingCta, OutlineLink, Reveal, SectionHeading } from "../components/site-shell";
+import { BOOKING_URL } from "../lib/booking";
 import { SystemsMap } from "../components/systems-map";
 
 export const Route = createFileRoute("/")({
