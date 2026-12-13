@@ -4,7 +4,7 @@ import { BOOKING_EMAIL_URL, BOOKING_URL, CONTACT_EMAIL } from "@/lib/booking";
 
 describe("discovery call booking", () => {
   it("uses the approved Google Calendar booking link", () => {
-    expect(BOOKING_URL).toBe("https://calendar.app.google/9EyEg9PYsKiubTQ3A");
+    expect(BOOKING_URL).toBe("https://calendar.app.google/o71wLBCxwyEm7zct8");
   });
 
   it("addresses the email booking request to support@veautomate.com", () => {

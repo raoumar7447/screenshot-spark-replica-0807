@@ -1,4 +1,4 @@
-export const BOOKING_URL = "https://calendar.app.google/9EyEg9PYsKiubTQ3A";
+export const BOOKING_URL = "https://calendar.app.google/o71wLBCxwyEm7zct8";
 export const CONTACT_EMAIL = "support@veautomate.com";
 
 const bookingSubject = "Free 30-minute discovery call with VeAutomate";
